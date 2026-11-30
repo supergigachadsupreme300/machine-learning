@@ -1,0 +1,10 @@
+# Supported Python: >=3.10,<3.15 (verified on Python 3.14.8, Windows 64-bit)
+# Independent runtime dependencies for Danh-model (MediaPipe + SVM)
+numpy==2.5.4
+pandas==2.3.3
+scikit-learn==1.9.1
+joblib==1.6.0
+opencv-python==5.0.0.93
+mediapipe==0.10.35
+matplotlib==3.11.2
+pytest==9.1.1

@@ -1,0 +1,28 @@
+=== EVALUATION REPORT (VAL) ===
+Samples          : 1463 (subjects=['A', 'B', 'C'])
+Accuracy         : 0.9911
+Macro Precision  : 0.9916
+Macro Recall     : 0.9915
+Macro F1         : 0.9914
+Weighted F1      : 0.9911
+SVM p50 Latency  : 3.8022 ms
+Model Size       : 0.770 MB
+
+              precision    recall  f1-score   support
+
+       CLICK     0.9927    1.0000    0.9963       136
+  MOUSE_DOWN     0.9732    1.0000    0.9864       109
+  MOUSE_LEFT     1.0000    0.9832    0.9915       119
+ MOUSE_RIGHT     1.0000    0.9638    0.9815       138
+    MOUSE_UP     0.9922    1.0000    0.9961       127
+ RIGHT_CLICK     1.0000    1.0000    1.0000        81
+ SCROLL_DOWN     1.0000    0.9815    0.9907       108
+ SCROLL_LEFT     0.9921    0.9921    0.9921       126
+SCROLL_RIGHT     0.9640    1.0000    0.9817       134
+   SCROLL_UP     0.9918    1.0000    0.9959       121
+     ZOOM_IN     1.0000    0.9920    0.9960       125
+    ZOOM_OUT     0.9928    0.9856    0.9892       139
+
+    accuracy                         0.9911      1463
+   macro avg     0.9916    0.9915    0.9914      1463
+weighted avg     0.9913    0.9911    0.9911      1463

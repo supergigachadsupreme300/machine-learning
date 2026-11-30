@@ -1,0 +1,114 @@
+{
+  "created_at_utc": "2026-11-30T14:38:03.527302+00:00",
+  "model_type": "Pipeline(StandardScaler -> CalibratedClassifierCV[SVC(kernel='rbf'), method='sigmoid', cv=5, ensemble=False])",
+  "feature_dim": 63,
+  "num_classes": 12,
+  "classes": [
+    "CLICK",
+    "MOUSE_DOWN",
+    "MOUSE_LEFT",
+    "MOUSE_RIGHT",
+    "MOUSE_UP",
+    "RIGHT_CLICK",
+    "SCROLL_DOWN",
+    "SCROLL_LEFT",
+    "SCROLL_RIGHT",
+    "SCROLL_UP",
+    "ZOOM_IN",
+    "ZOOM_OUT"
+  ],
+  "trained_class_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "trained_classes": [
+    "CLICK",
+    "MOUSE_DOWN",
+    "MOUSE_LEFT",
+    "MOUSE_RIGHT",
+    "MOUSE_UP",
+    "RIGHT_CLICK",
+    "SCROLL_DOWN",
+    "SCROLL_LEFT",
+    "SCROLL_RIGHT",
+    "SCROLL_UP",
+    "ZOOM_IN",
+    "ZOOM_OUT"
+  ],
+  "subset_mode": false,
+  "random_seed": 42,
+  "base_train_samples": 7420,
+  "train_samples": 15256,
+  "augmentation_applied": true,
+  "augmentation_skip_reasons": {},
+  "zoom_in_tilt_augment_angles": [
+    -50.0,
+    -35.0,
+    -20.0,
+    20.0,
+    35.0,
+    50.0
+  ],
+  "class_tilt_augment_angles": {
+    "ZOOM_IN": [
+      -50.0,
+      -35.0,
+      -20.0,
+      20.0,
+      35.0,
+      50.0
+    ],
+    "ZOOM_OUT": [
+      -45.0,
+      -30.0,
+      -15.0,
+      15.0,
+      30.0,
+      45.0
+    ]
+  },
+  "cv_strategy": "StratifiedGroupKFold(base_sample_id, augment_in_train_fold_only=True)",
+  "val_samples": 1463,
+  "train_subjects": [
+    "A",
+    "B",
+    "C"
+  ],
+  "val_subjects": [
+    "A",
+    "B",
+    "C"
+  ],
+  "best_params": {
+    "C": 100.0,
+    "gamma": 0.01,
+    "class_weight": "balanced"
+  },
+  "grid_best_params": {
+    "svm__estimator__C": 100.0,
+    "svm__estimator__class_weight": "balanced",
+    "svm__estimator__gamma": 0.01
+  },
+  "cv_folds": 5,
+  "calibration_cv_folds": 5,
+  "cv_best_macro_f1": 0.988667,
+  "grid_search_duration_seconds": 1247.92,
+  "final_train_duration_seconds": 5.9007,
+  "val_accuracy": 0.991114,
+  "val_macro_f1": 0.991446,
+  "val_weighted_f1": 0.991115,
+  "model_size_bytes": 807709,
+  "model_size_mb": 0.7703,
+  "n_support_vectors_total": 1171,
+  "sklearn_version": "1.9.1"
+}

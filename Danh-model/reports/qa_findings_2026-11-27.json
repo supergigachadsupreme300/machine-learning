@@ -1,0 +1,141 @@
+{
+  "audit_date": "2026-11-27",
+  "mode": "AUDIT",
+  "qa_modified_source": false,
+  "qa_modified_models": false,
+  "timeline": {
+    "initial_audit": "~13:00 (7 defects found on pre-fix code)",
+    "external_fix_1": "13:24-13:52 (split/gesture/virtual_mouse/collect/telemetry/predict fixes + tests/test_qa27_defects.py)",
+    "re_review_1": "14:38 (7 defects verified fixed; 231 pytest passed)",
+    "external_changes_2": "15:26-16:28 (tilt augmentation, OOD guard, model retrained 16:26, phase17/18 tests)",
+    "re_review_2": "16:32 (7 defects still fixed; QA27-08 found; 246 pytest passed)",
+    "phase19_qa27_08_fix": "17:02 (QA27-08 fixed in train.py + 8 regression tests; 67/67 test_qa27_defects passed)"
+  },
+  "final_assessment": "PASS WITH WARNINGS",
+  "summary": {
+    "initial_audit": {
+      "independent_checks": 316,
+      "pass_correct_behavior": 308,
+      "fail_defect_evidence": 8,
+      "open_defects": 7,
+      "blocked": 2,
+      "repo_pytest": "171 passed"
+    },
+    "re_review_1": {
+      "independent_checks": 316,
+      "pass_correct_behavior": 309,
+      "inverted_checks_fix_verified": 7,
+      "open_defects": 0,
+      "repo_pytest": "231 passed"
+    },
+    "re_review_2": {
+      "independent_checks": 342,
+      "pass_correct_behavior": 333,
+      "inverted_checks_fix_verified": 7,
+      "new_defect_checks": 2,
+      "open_defects": 1,
+      "blocked": 2,
+      "repo_pytest": "246 passed, 0 failed in 53.53s"
+    }
+  },
+  "current_model": {
+    "model_size_bytes": 582197,
+    "created_at_utc": "2026-11-27T09:26:21Z",
+    "base_train_samples": 3841,
+    "train_samples": 8281,
+    "num_classes": 11,
+    "best_params": {"C": 100.0, "gamma": 0.01, "class_weight": null},
+    "sklearn_version": "1.9.1",
+    "shipped_manifest_num_samples": 3841
+  },
+  "findings": [
+    {
+      "id": "QA27-01",
+      "severity": "MEDIUM",
+      "module": "split_dataset.py",
+      "title": "test_member in train_members caused leakage",
+      "status": "FIXED_VERIFIED",
+      "fix_evidence": "ValueError: test_member ('D') không được trùng với train_members ... (split_dataset.py:85; qa27_split_probe_review2_out.txt)"
+    },
+    {
+      "id": "QA27-02",
+      "severity": "MEDIUM",
+      "module": "split_dataset.py",
+      "title": "duplicate train member corrupted counts and leaked content",
+      "status": "FIXED_VERIFIED",
+      "fix_evidence": "ValueError: train_members chứa thành viên bị trùng ... (split_dataset.py:80; qa27_split_probe_review2_out.txt)"
+    },
+    {
+      "id": "QA27-03",
+      "severity": "LOW",
+      "module": "split_dataset.py",
+      "title": "partial copy blocked retry",
+      "status": "FIXED_VERIFIED",
+      "fix_evidence": "staging + os.replace + rmtree; 0 files, retry succeeded (split_dataset.py:212-256)"
+    },
+    {
+      "id": "QA27-04",
+      "severity": "LOW",
+      "module": "collect_dataset.py",
+      "title": "concurrent frame save collisions",
+      "status": "FIXED_VERIFIED",
+      "fix_evidence": "_SAVE_PATH_LOCK + open(path,'xb'); 40/40 files, 0 collisions (collect_dataset.py:128,169-178)"
+    },
+    {
+      "id": "QA27-05",
+      "severity": "LOW",
+      "module": "virtual_mouse.py",
+      "title": "telemetry init failure leaked camera/predictor",
+      "status": "FIXED_VERIFIED",
+      "fix_evidence": "logger init inside try; released=true, predictor_closed=true (virtual_mouse.py:383-412,523,527)"
+    },
+    {
+      "id": "QA27-06",
+      "severity": "LOW",
+      "module": "gesture_manager.py",
+      "title": "NaN cooldown accepted",
+      "status": "FIXED_VERIFIED",
+      "fix_evidence": "ValueError: click_cooldown_s must be finite and >= 0.0, got nan (gesture_manager.py:131-142,158-168)"
+    },
+    {
+      "id": "QA27-07",
+      "severity": "LOW",
+      "module": "split_dataset.py",
+      "title": "empty test class silently accepted",
+      "status": "FIXED_VERIFIED",
+      "fix_evidence": "ValueError: Không đủ ảnh Test (tối thiểu 1 từ D) cho CLICK (split_dataset.py:168)"
+    },
+    {
+      "id": "QA27-08",
+      "severity": "LOW",
+      "module": "train.py",
+      "title": "Non-finite tilt angle accepted in augmentation",
+      "status": "FIXED_VERIFIED",
+      "preconditions": "Programmatic call with zoom_in_tilt_angles/class_tilt_angles containing NaN or Inf; CLI defaults are finite",
+      "reproduction": "train.augment_class_rotations(X, y, {'ZOOM_IN': [float('nan')]}) or train.train_and_tune(..., zoom_in_tilt_angles=[float('nan')])",
+      "expected": "ValueError at angle validation before augmentation",
+      "actual": "pre-fix: angles=(nan,) accepted and failed inside GridSearchCV; post-fix: immediate ValueError before augmentation or training",
+      "evidence": "%TEMP%/opencode/qa-danh/qa27_newfeatures_probe_out.txt (pre-fix); Phase 19 probes + tests/test_qa27_defects.py (67 passed, including 8 QA27-08 tests)",
+      "fix_evidence": "train.validate_tilt_angle() and train.validate_tilt_angles() called in rotate_landmarks_xy(), augment_class_rotations(), and train_and_tune() (train.py)",
+      "root_cause": "train.py:204 filtered only float(a) != 0.0 without checking math.isfinite() or bool",
+      "impact": "Opaque training failure and wasted grid search resolved; raises clear ValueError without touching artifacts"
+    }
+  ],
+  "regressions_verified": [
+    "BUG-13 Unicode CLI (cp1252 + UTF-8)",
+    "BUG-14 partial param grid",
+    "BUG-15 class coverage / subset mode",
+    "OBS-01 malformed feature archives",
+    "OBS-04 extraction manifest provenance and shipped cache",
+    "7 QA27 original defects fixed and re-verified twice",
+    "OOD guard threshold validation and outlier similarity behavior",
+    "Tilt augmentation counts/labels/dtype/no-mutation",
+    "Repo pytest: 171 -> 231 -> 246 passed"
+  ],
+  "limitations": [
+    "Real webcam not used (blocked)",
+    "virtual_mouse --live with real Win32 input not executed (blocked)",
+    "GUI imshow/waitKey interaction not exercised",
+    "No auth/database/network surface in scope"
+  ]
+}

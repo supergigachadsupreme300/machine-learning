@@ -1,0 +1,35 @@
+{
+  "train": {
+    "split": "train",
+    "status": "completed",
+    "run_id": "850730fd48a3400ebb7bea8f95b835f4",
+    "cache_file": "D:\\MayHoc\\machine-learning\\Danh-model\\models\\features_train.npz",
+    "cache_sha256": "30a53041e44c6af6c0e890c7783fb1d19f8aa352a14f65161bf9c0d9dca78ba5",
+    "dataset_fingerprint": "11be48cef586fe206d2c4dbf7c65954ca84df27ff614103c1d496ea2520a423a",
+    "config_fingerprint": "b09759e478629765c4525ce9a022ef7df755a8cc5d6f92d2c81324270952e0af",
+    "num_samples": 7420,
+    "updated_at_utc": "2026-11-30T13:30:47.976024+00:00"
+  },
+  "val": {
+    "split": "val",
+    "status": "completed",
+    "run_id": "850730fd48a3400ebb7bea8f95b835f4",
+    "cache_file": "D:\\MayHoc\\machine-learning\\Danh-model\\models\\features_val.npz",
+    "cache_sha256": "81aba54575736368f3980e6de1898f19462745746e9e6c96a18e1b33505d2c89",
+    "dataset_fingerprint": "7edee4d5fa11b618d2ba2a3a56f65802e9899c9cbf14a45cc6ba2111c068621f",
+    "config_fingerprint": "b09759e478629765c4525ce9a022ef7df755a8cc5d6f92d2c81324270952e0af",
+    "num_samples": 1463,
+    "updated_at_utc": "2026-11-30T13:31:26.974254+00:00"
+  },
+  "test": {
+    "split": "test",
+    "status": "completed",
+    "run_id": "850730fd48a3400ebb7bea8f95b835f4",
+    "cache_file": "D:\\MayHoc\\machine-learning\\Danh-model\\models\\features_test.npz",
+    "cache_sha256": "5c298fb44e2239d453ee1eaae82d30846e3a7ac5837aeb9d9d33ca2b8399f3b9",
+    "dataset_fingerprint": "b013f45efb42844b766bc983b449de03c8cef0a5764aa417022879f2608b9cf3",
+    "config_fingerprint": "b09759e478629765c4525ce9a022ef7df755a8cc5d6f92d2c81324270952e0af",
+    "num_samples": 2985,
+    "updated_at_utc": "2026-11-30T13:33:11.621265+00:00"
+  }
+}
