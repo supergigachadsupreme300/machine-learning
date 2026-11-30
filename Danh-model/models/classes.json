@@ -1,0 +1,14 @@
+[
+  "CLICK",
+  "MOUSE_DOWN",
+  "MOUSE_LEFT",
+  "MOUSE_RIGHT",
+  "MOUSE_UP",
+  "RIGHT_CLICK",
+  "SCROLL_DOWN",
+  "SCROLL_LEFT",
+  "SCROLL_RIGHT",
+  "SCROLL_UP",
+  "ZOOM_IN",
+  "ZOOM_OUT"
+]

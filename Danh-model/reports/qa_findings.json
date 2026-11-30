@@ -1,0 +1,360 @@
+{
+  "report": {
+    "title": "QA independent test report — Danh-model",
+    "date": "2026-11-25T23:55:00+07:00",
+    "scope": "Danh-model source updated 2026-11-25 22:53-23:00",
+    "tester": "QA Lead (independent, no source modifications)",
+    "environment": {
+      "os": "Windows 64-bit",
+      "python": "3.14.8",
+      "numpy": "2.5.4",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0",
+      "opencv-python": "5.0.0.93",
+      "mediapipe": "0.10.35",
+      "matplotlib": "3.11.2",
+      "pytest": "9.1.1"
+    },
+    "summary": {
+      "old_bugs_fixed": 12,
+      "new_bugs": 3,
+      "observations": 4,
+      "repo_test_suite": "55 passed, 1 failed in 21.34s",
+      "isolated_rerun": "train PASS, val extraction bit-identical, evaluate val/test PASS",
+      "verdict": "NOT ALL GREEN — fix BUG-13 (P0), BUG-14 (P1), BUG-15 (P1) before sign-off"
+    }
+  },
+  "findings": [
+    {
+      "id": "BUG-01",
+      "title": "Positional label mapping replaced by pipeline.classes_ mapping",
+      "severity": "Critical",
+      "status": "FIXED_VERIFIED",
+      "component": "predict.py",
+      "evidence": "Mini model classes_=[0..10]; argmax index 1 maps to MOUSE_DOWN via validated ids. Repo test test_bug01_label_mapping_handles_full_and_subset_models passed.",
+      "verification": "python -m pytest Danh-model/tests/test_phase1_critical.py -q; probe_final_checks.py"
+    },
+    {
+      "id": "BUG-02",
+      "title": "classes.json / metadata / artifact validation added",
+      "severity": "Critical",
+      "status": "FIXED_VERIFIED",
+      "component": "predict.py, evaluate.py",
+      "evidence": "classes_short.json -> ValueError class mapping mismatch; missing metadata -> FileNotFoundError; classes/feature_dim mismatch -> ValueError; corrupt model -> RuntimeError.",
+      "verification": "probe_remaining.py; probe_final_checks.py; phase1 tests passed"
+    },
+    {
+      "id": "BUG-03",
+      "title": "Unicode image paths read safely (read_bytes + cv2.imdecode)",
+      "severity": "Critical",
+      "status": "FIXED_VERIFIED_PARTIAL",
+      "component": "dataset.py",
+      "evidence": "read_image_bgr('ảnh_cử_chỉ_tiếng_việt.jpg') -> shape (480,640,3) uint8. CLI still crashes at JSON print stage -> BUG-13.",
+      "verification": "probe_final_checks.py; test_bug03_unicode_path_reading_and_extraction passed"
+    },
+    {
+      "id": "BUG-04",
+      "title": "Extraction failure taxonomy and thresholds",
+      "severity": "High",
+      "status": "FIXED_VERIFIED",
+      "component": "extract_features.py",
+      "evidence": "Summary has failed_no_hand/failed_corrupt/failed_read_error/failed_other/failure_rate_pct and failed_files. Warn >25%, abort >50% verified (80% warning, 20.53% abort with --max-failure-rate 0.1).",
+      "verification": "probe_guardrails.py; extract abort run in qa-repro"
+    },
+    {
+      "id": "BUG-05",
+      "title": "Corrupt/failed file lists retained with truncation flags",
+      "severity": "High",
+      "status": "FIXED_VERIFIED",
+      "component": "extract_features.py",
+      "evidence": "11 zero-byte images -> failed_corrupt=11; max_failure_details=5 -> failed_files_len=5 truncated=true, corrupt_files_len=5 truncated=true, corrupt_images=11.",
+      "verification": "probe_guardrails.py"
+    },
+    {
+      "id": "BUG-06",
+      "title": "SVC(probability=True) FutureWarning removed via CalibratedClassifierCV",
+      "severity": "High",
+      "status": "FIXED_VERIFIED",
+      "component": "train.py",
+      "evidence": "Pipeline is StandardScaler -> CalibratedClassifierCV(SVC, method=sigmoid, ensemble=False); isolated rerun emitted no FutureWarning; phase3 test passed.",
+      "verification": "qa-repro train.py; test_phase3_reproducibility.py"
+    },
+    {
+      "id": "BUG-07",
+      "title": "Empty/mismatched split evaluation rejected with clear errors",
+      "severity": "High",
+      "status": "FIXED_VERIFIED",
+      "component": "evaluate.py",
+      "evidence": "Empty split, X/y mismatch, subjects mismatch, bad dim, NaN, out-of-range labels, float labels, missing npz key all raise descriptive ValueError.",
+      "verification": "probe_remaining.py; phase2 tests passed"
+    },
+    {
+      "id": "BUG-08",
+      "title": "Confidence threshold and smoothing validation",
+      "severity": "Medium",
+      "status": "FIXED_VERIFIED",
+      "component": "predict.py",
+      "evidence": "CLI --threshold 1.01 -> exit 2 with 'confidence_threshold must be within [0.0, 1.0]'; stable_frames=0/1.5 -> ValueError; update('') -> ValueError; stable_frames=2 -> [None, 'CLICK', 'CLICK'].",
+      "verification": "predict CLI runs; probe_final_checks.py; phase2 tests passed"
+    },
+    {
+      "id": "BUG-09",
+      "title": "Unified ndarray/landmark validation",
+      "severity": "Medium",
+      "status": "FIXED_VERIFIED",
+      "component": "normalization.py",
+      "evidence": "Consistent rejection of malformed landmarks; phase2 tests test_bug09_valid_inputs_produce_identical_outputs and test_bug09_consistent_rejection_of_malformed_landmarks passed.",
+      "verification": "pytest phase2"
+    },
+    {
+      "id": "BUG-10",
+      "title": "Dead _last_stable removed; explicit smoother semantics",
+      "severity": "Low",
+      "status": "FIXED_VERIFIED",
+      "component": "predict.py",
+      "evidence": "GestureSmoother documented continuous-state behavior, reset on None, reset() method; test_bug10_smoother_continuous_state_and_reset_semantics passed.",
+      "verification": "pytest phase2; probe_final_checks.py"
+    },
+    {
+      "id": "BUG-11",
+      "title": "Strict dataset integrity validation",
+      "severity": "Medium",
+      "status": "FIXED_VERIFIED",
+      "component": "dataset.py",
+      "evidence": "Synthetic split with empty MOUSE_RIGHT -> ValueError: Dataset integrity check failed ... empty classes: ['MOUSE_RIGHT']; extra/missing classes and non-image entries also rejected.",
+      "verification": "probe_final_checks.py; phase1 tests passed"
+    },
+    {
+      "id": "BUG-12",
+      "title": "Pinned requirements and metadata/version policy",
+      "severity": "Medium",
+      "status": "FIXED_VERIFIED",
+      "component": "requirements.txt, predict.py, evaluate.py",
+      "evidence": "All 8 pins match installed versions; pip check clean; version major/minor mismatch rejected unless allow_version_mismatch=True; missing metadata rejected by default.",
+      "verification": "check_versions.py; probe_remaining.py; phase3 tests passed"
+    },
+    {
+      "id": "BUG-13",
+      "title": "predict.py CLI crashes printing Unicode JSON on cp1252 Windows console",
+      "severity": "High",
+      "status": "CLOSED",
+      "closed_in_phase": "Phase 5.1",
+      "component": "predict.py",
+      "file": "Danh-model/predict.py",
+      "lines": "482-495",
+      "reproduction": "python Danh-model/predict.py \"C:\\Users\\x1-admin\\AppData\\Local\\Temp\\opencode\\qa-danh\\ảnh_cử_chỉ_tiếng_việt.jpg\"",
+      "expected": "Print JSON and exit 0 for any valid image path.",
+      "actual": "UnicodeEncodeError: 'charmap' codec can't encode character '\\u1ea3' in position 77; exit 1; empty stdout.",
+      "evidence": "Danh-model/reports/PHASE_5_1_UNICODE_CLI_FIX_REPORT.md (5 tests in test_phase5_1_unicode_cli.py + real CLICK Unicode CLI under cp1252 passed; re-verified in QA_AUDIT_DANH_MODEL_V6.md 168/168).",
+      "impact": "Windows users with non-ASCII image paths get a crash despite successful inference; repository CI is red.",
+      "recommendation": "Reconfigure stdout to UTF-8 (errors='replace') before printing, or use ensure_ascii=True, or write UTF-8 bytes to stdout.buffer; add regression test on cp1252 console."
+    },
+    {
+      "id": "BUG-14",
+      "title": "train_and_tune raises KeyError for partial custom param_grid",
+      "severity": "Medium",
+      "status": "CLOSED",
+      "closed_in_phase": "Phase 5.2",
+      "component": "train.py",
+      "file": "Danh-model/train.py",
+      "lines": "151-154",
+      "reproduction": "train_and_tune(param_grid={'svm__estimator__C': [1.0]}, cv_folds=2, calibration_cv=2, ...) on small synthetic features",
+      "expected": "Accept partial grid using defaults for omitted hyperparameters, or fail fast with a clear validation error.",
+      "actual": "GridSearchCV completes, then KeyError: 'svm__estimator__gamma'.",
+      "evidence": "Danh-model/reports/PHASE_5_2_TRAINING_GRID_FIX_REPORT.md (12 tests in test_phase5_2_training_grid.py passed; re-verified in QA_AUDIT_DANH_MODEL_V6.md 168/168).",
+      "impact": "Public function signature advertises custom grids but only full grids work; wasted grid-search time before crash.",
+      "recommendation": "Validate required keys at function start or use best_params.get(key, default); add a regression test with a partial grid."
+    },
+    {
+      "id": "BUG-15",
+      "title": "Train silently accepts a missing class and writes inconsistent metadata",
+      "severity": "Medium",
+      "status": "CLOSED",
+      "closed_in_phase": "Phase 5.3",
+      "component": "train.py",
+      "file": "Danh-model/train.py",
+      "lines": "46-53, 123-124, 209",
+      "reproduction": "train_and_tune with train features containing only classes 1..10 (CLICK removed), val with 11 classes.",
+      "expected": "Reject training when any configured class is absent or has fewer than calibration_cv samples.",
+      "actual": "Training succeeds; metadata num_classes=11 and classes lists 11, but model.classes_=[1..10] and predict_proba width=10.",
+      "evidence": "Danh-model/reports/PHASE_5_3_CLASS_INTEGRITY_FIX_REPORT.md (6 tests in test_phase5_3_class_integrity.py passed; re-verified in QA_AUDIT_DANH_MODEL_V6.md 168/168).",
+      "impact": "If all images of a class fail hand detection (per-class zero detection is not guarded), production model silently loses that class while metadata claims 11 classes.",
+      "recommendation": "Validate class coverage and minimum samples per class before GridSearchCV; ensure metadata reflects actual model classes."
+    },
+    {
+      "id": "OBS-01",
+      "title": "Train does not validate feature dimension or label range",
+      "severity": "Low",
+      "status": "OBSERVATION",
+      "component": "train.py",
+      "file": "Danh-model/train.py",
+      "lines": "46-53",
+      "evidence": "Training with X shape (88,62) fits a 62-feature scaler, then fails at validation predict with 'X has 63 features, but StandardScaler is expecting 62 features'; metadata still records feature_dim=63.",
+      "recommendation": "Validate X.shape[1] == FEATURE_DIM and y in [0, len(CLASSES)-1] in load_features."
+    },
+    {
+      "id": "OBS-02",
+      "title": "extract_features CLI emits raw traceback for out-of-range numeric args",
+      "severity": "Low",
+      "status": "OBSERVATION",
+      "component": "extract_features.py",
+      "file": "Danh-model/extract_features.py",
+      "lines": "276",
+      "evidence": "--max-failure-rate 1.5 / -0.1 / nan -> ValueError traceback, exit 1; 'abc' -> argparse error, exit 2. predict.py uses parser.error for the same class of validation (exit 2).",
+      "recommendation": "Call parser.error(str(exc)) around _validate_failure_rate_arg for consistent CLI UX."
+    },
+    {
+      "id": "OBS-03",
+      "title": "Production artifacts still use old SVC(probability=True) pipeline",
+      "severity": "Info",
+      "status": "OBSERVATION",
+      "component": "models/, reports/",
+      "evidence": "models/metadata.json model_type='Pipeline(StandardScaler -> SVC[kernel=rbf, probability=True])', created 2026-11-25T08:01:41Z; model loads and predicts correctly with new code (CLICK 0.9897). predict vs argmax(predict_proba) mismatches: old 2/654 (0.31%), new calibrated 0/654.",
+      "recommendation": "Retrain production artifacts with the new calibrated pipeline and refresh reports/metadata; until then calibration/threshold behavior differs from the new code's intent."
+    },
+    {
+      "id": "OBS-04",
+      "title": "Aborted extraction leaves stale feature cache usable by train",
+      "severity": "Low",
+      "status": "OBSERVATION",
+      "component": "extract_features.py, train.py",
+      "evidence": "Abort run (--max-failure-rate 0.1) leaves features_val.npz untouched (timestamp unchanged); train.py loads npz without freshness/hash check.",
+      "recommendation": "Document the cache behavior or add a manifest/hash freshness check; consider invalidating stale npz on extraction abort."
+    },
+    {
+      "id": "OBS-D1",
+      "title": "predict.py missing-file CLI traceback (from QA_FOLDER_VERIFICATION_REPORT.md)",
+      "severity": "Low",
+      "status": "CLOSED",
+      "closed_in_phase": "Phase 9.3",
+      "component": "predict.py",
+      "file": "Danh-model/predict.py",
+      "lines": "516-526",
+      "evidence": "Danh-model/reports/PHASE_9_3_CLI_ERROR_HANDLING_REPORT.md (test_qa_a01_predict_cli_missing_file_clean_exit_2 exits 2 without traceback; re-verified in QA_AUDIT_DANH_MODEL_V6.md 168/168)."
+    }
+  ],
+  "test_runs": [
+    {
+      "name": "repo pytest suite",
+      "command": "python -m pytest Danh-model/tests/ -q",
+      "result": "1 failed, 55 passed in 21.34s",
+      "failed_test": "test_phase1_critical.py::test_bug03_predict_cli_handles_unicode_path"
+    },
+    {
+      "name": "isolated train rerun",
+      "command": "python Danh-model/train.py (qa-repro clone)",
+      "result": "PASS; val acc 0.992355, macro-F1 0.993187, 686 support vectors, model 464,629 bytes"
+    },
+    {
+      "name": "isolated val extraction",
+      "command": "python Danh-model/extract_features.py --splits val (qa-repro clone)",
+      "result": "PASS; 823 total, 654 detected, 169 failed (20.53%); features bit-identical to original"
+    },
+    {
+      "name": "isolated evaluate val",
+      "command": "python Danh-model/evaluate.py --split val (qa-repro clone)",
+      "result": "PASS; acc 0.9924, macro-F1 0.9932"
+    },
+    {
+      "name": "isolated evaluate test",
+      "command": "python Danh-model/evaluate.py --split test (qa-repro clone)",
+      "result": "PASS; acc 0.9388, macro-F1 0.9359; worst recall MOUSE_UP 0.7157, MOUSE_RIGHT 0.8393"
+    },
+    {
+      "name": "extraction guardrails",
+      "command": "probe_guardrails.py + extract_features CLI",
+      "result": "PASS; 0-detection RuntimeError, 80% warning, abort >10%, corrupt counts, truncation flags"
+    },
+    {
+      "name": "artifact/metadata validation",
+      "command": "probe_remaining.py",
+      "result": "PASS; all error paths raise descriptive exceptions"
+    },
+    {
+      "name": "webcam live",
+      "command": "camera_test.py --camera 0 --smooth 3 (12s, terminated)",
+      "result": "PASS; display-only started, 640x480 frames, no traceback"
+    },
+    {
+      "name": "requirements",
+      "command": "check_versions.py; pip check",
+      "result": "PASS; 8/8 pins match, no broken requirements"
+    }
+  ],
+  "phase5_followup": {
+    "date": "2026-11-26T00:10:00+07:00",
+    "git_head": "37a0de521090d719530c1af5b6c38c9b67851834",
+    "summary": {
+      "original_bugs_verified": 12,
+      "new_bugs_fixed_verified": 3,
+      "observations_fixed_verified": 4,
+      "observations_deferred_approval_required": 0,
+      "repo_test_suite_cp1252": "95 passed, 0 failed, 0 skipped, 0 warnings",
+      "production_artifacts_untouched": false,
+      "verdict": "ALL GREEN — 95/95 tests PASS including Phase 6 artifact contract tests"
+    },
+    "updated_statuses": [
+      {
+        "id": "BUG-03",
+        "previous_status": "FIXED_VERIFIED_PARTIAL",
+        "current_status": "FIXED & VERIFIED",
+        "evidence": "test_bug03_predict_cli_handles_unicode_path passes under PYTHONIOENCODING=cp1252 and utf-8."
+      },
+      {
+        "id": "BUG-13",
+        "previous_status": "OPEN",
+        "current_status": "FIXED & VERIFIED",
+        "evidence": "predict.py _configure_safe_stdio() + format_json_for_stream(); 5 tests in test_phase5_1_unicode_cli.py + real CLICK image CLI under cp1252 passed."
+      },
+      {
+        "id": "BUG-14",
+        "previous_status": "OPEN",
+        "current_status": "FIXED & VERIFIED",
+        "evidence": "train.py validate_param_grid() + best_pipeline.set_params(**best_params); 12 tests in test_phase5_2_training_grid.py passed."
+      },
+      {
+        "id": "BUG-15",
+        "previous_status": "OPEN",
+        "current_status": "FIXED & VERIFIED",
+        "evidence": "train.py validate_training_class_coverage() fails fast on missing classes before GridSearchCV; allow_subset_classes=False default; 6 tests in test_phase5_3_class_integrity.py passed."
+      },
+      {
+        "id": "OBS-01",
+        "previous_status": "OBSERVATION",
+        "current_status": "FIXED & VERIFIED",
+        "evidence": "train.py load_features() enforces shape (N, 63), finite values, and valid label IDs; 3 tests (62/63/64 dims) passed."
+      },
+      {
+        "id": "OBS-02",
+        "previous_status": "OBSERVATION",
+        "current_status": "FIXED & VERIFIED",
+        "evidence": "extract_features.py main() uses parser.error() returning exit code 2 without traceback; 8 cases in test_phase5_4_observations.py passed."
+      },
+      {
+        "id": "OBS-03",
+        "previous_status": "DEFERRED — APPROVAL REQUIRED",
+        "current_status": "FIXED & VERIFIED",
+        "evidence": "User approved production retrain; extract_features.py -> train.py (CalibratedClassifierCV) -> evaluate.py (Val Acc 0.9924, Test Acc 0.9388, 0/654 & 0/1161 predict/argmax mismatches) -> 95/95 pytest PASS."
+      },
+      {
+        "id": "OBS-04",
+        "previous_status": "OBSERVATION",
+        "current_status": "FIXED & VERIFIED",
+        "evidence": "extraction_manifest.json + atomic .npz write + verify_feature_cache_manifest(); test_obs04_manifest_verifies_fresh_cache_and_rejects_stale_or_aborted passed."
+      }
+    ],
+    "phase5_test_runs": [
+      {
+        "name": "full pytest suite under cp1252",
+        "command": "PYTHONIOENCODING=cp1252 python -m pytest Danh-model/tests/ -v",
+        "result": "90 passed, 0 failed, 0 warnings in 57.03s"
+      },
+      {
+        "name": "independent prod eval probe + requirements pin check",
+        "command": "evaluate_split('val'/'test') into temp dir + importlib.metadata check",
+        "result": "PASS; Val Acc 0.992355, Test Acc 0.939707; 8/8 pins exact match; pip check clean"
+      }
+    ]
+  }
+}
