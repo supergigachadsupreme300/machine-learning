@@ -1,8 +1,9 @@
 """Gesture -> action functions.
 
-11 functions for 11 gestures:
+12 functions for 12 gestures:
 
     * ``ok``              -> click chuột (cử chỉ OK)
+    * ``right_click``     -> click chuột phải (RIGHT_CLICK)
     * ``point_up/down/left/right`` -> di chuột 4 hướng (1 ngón chỉ)
     * ``swipe_up/down/left/right`` -> lướt màn hình 4 hướng (2 ngón)
     * ``fist``            -> phóng to màn hình (nắm 5 ngón lại)
@@ -25,6 +26,7 @@ from .mouse_actions import (
     point_left,
     point_right,
     point_up,
+    right_click,
 )
 from .screen_actions import (
     swipe_down,
@@ -37,6 +39,7 @@ from .screen_actions import (
 
 __all__ = [
     "click_ok",
+    "right_click",
     "point_up",
     "point_down",
     "point_left",
@@ -52,9 +55,10 @@ __all__ = [
     "get_gesture_label",
 ]
 
-# Map gesture id -> action callable (11 entries).
+# Map gesture id -> action callable (12 entries).
 GESTURE_ACTIONS: dict[str, Callable[[], None]] = {
     "ok": click_ok,
+    "right_click": right_click,
     "point_up": point_up,
     "point_down": point_down,
     "point_left": point_left,
@@ -70,6 +74,7 @@ GESTURE_ACTIONS: dict[str, Callable[[], None]] = {
 # Human-friendly Vietnamese labels for the result overlay / status bar.
 _GESTURE_LABELS = {
     "ok": "OK (click chuột)",
+    "right_click": "Click chuột phải",
     "point_up": "Chuột lên",
     "point_down": "Chuột xuống",
     "point_left": "Chuột trái",

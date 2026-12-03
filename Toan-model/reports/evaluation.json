@@ -1,13 +1,14 @@
 {
-  "accuracy": 0.988795518207283,
-  "macro_f1": 0.9881712193146889,
-  "num_samples": 714,
+  "accuracy": 0.986130374479889,
+  "macro_f1": 0.9857067328586974,
+  "num_samples": 721,
   "classes": [
     "CLICK",
     "MOUSE_DOWN",
     "MOUSE_LEFT",
     "MOUSE_RIGHT",
     "MOUSE_UP",
+    "RIGHT_CLICK",
     "SCROLL_DOWN",
     "SCROLL_LEFT",
     "SCROLL_RIGHT",
