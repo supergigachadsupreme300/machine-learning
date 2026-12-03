@@ -32,6 +32,15 @@ def click_ok() -> None:
     _pag.click()
 
 
+def right_click() -> None:
+    """Right mouse click.
+
+    Gesture: RIGHT_CLICK (trained model label).
+    """
+    _require_pyautogui()
+    _pag.rightClick()
+
+
 def point_up(distance: int | None = None) -> None:
     """Move the mouse cursor up.
 

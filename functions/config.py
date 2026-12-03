@@ -1,7 +1,8 @@
 """Configuration for gesture -> screen/mouse action functions.
 
-11 gestures -> 11 actions:
+12 gestures -> 12 actions:
     1 click chuột xài cử chỉ OK                  -> ok            -> click_ok()
+    1 click chuột phải                           -> right_click   -> right_click()
     4 điều khiển chuột theo 4 hướng (1 ngón chỉ) -> point_*       -> move con trỏ
     4 điều khiển màn hình lướt 4 hướng (2 ngón)  -> swipe_*       -> cuộn màn hình
     1 phóng to màn hình (nắm 5 ngón lại / nắm tay) -> fist        -> zoom_in()
@@ -29,9 +30,10 @@ REPEAT_WHILE_HELD = {
     "point_right",
 }
 
-# Every supported gesture id (11 total).
+# Every supported gesture id (12 total).
 ALL_GESTURES = [
     "ok",
+    "right_click",
     "point_up",
     "point_down",
     "point_left",

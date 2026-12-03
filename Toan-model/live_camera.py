@@ -73,6 +73,7 @@ _COLOR_TEXT = (255, 255, 255)
 # to the function gesture ids so actions actually fire.
 _LABEL_TO_GESTURE = {
     "CLICK": "ok",
+    "RIGHT_CLICK": "right_click",
     "MOUSE_UP": "point_up",
     "MOUSE_DOWN": "point_down",
     "MOUSE_LEFT": "point_left",
