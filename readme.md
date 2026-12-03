@@ -4,7 +4,7 @@
 
 Đồ án xây dựng hệ thống nhận diện cử chỉ bàn tay thông qua camera, sau đó chuyển kết quả nhận diện thành các hành động điều khiển máy tính.
 
-Mục tiêu là xây dựng mô hình có khả năng phân loại **11 cử chỉ tay đã được định nghĩa trước**.
+Mục tiêu là xây dựng mô hình có khả năng phân loại **12 cử chỉ tay đã được định nghĩa trước**.
 
 Quy trình hoạt động tổng quát:
 
@@ -21,7 +21,7 @@ Tiền xử lý hình ảnh
 Mô hình nhận diện cử chỉ
    |
    v
-Phân loại 11 gesture
+Phân loại 12 gesture
    |
    v
 Chuyển gesture thành hành động
@@ -32,9 +32,9 @@ Chuyển gesture thành hành động
 
 Đồ án tập trung vào nhận diện cử chỉ tĩnh thông qua hình ảnh. Các gesture được phân biệt bằng tư thế và hướng của bàn tay/ngón tay, không yêu cầu mô hình phải nhận diện chuỗi chuyển động theo thời gian.
 
-## 2. Danh sách 11 gesture
+## 2. Danh sách 12 gesture
 
-Dataset hiện tại gồm 11 class (label):
+Dataset hiện tại gồm 12 class (label):
 
 | STT | Label | Ý nghĩa |
 |---:|---|---|
@@ -46,19 +46,21 @@ Dataset hiện tại gồm 11 class (label):
 | 6 | `SCROLL_DOWN` | Cuộn màn hình xuống |
 | 7 | `SCROLL_LEFT` | Cuộn màn hình sang trái |
 | 8 | `SCROLL_RIGHT` | Cuộn màn hình sang phải |
-| 9 | `CLICK` | Thực hiện thao tác click |
-| 10 | `ZOOM_IN` | Phóng to |
-| 11 | `ZOOM_OUT` | Thu nhỏ |
+| 9 | `CLICK` | Thực hiện click chuột trái |
+| 10 | `RIGHT_CLICK` | Thực hiện click chuột phải |
+| 11 | `ZOOM_IN` | Phóng to |
+| 12 | `ZOOM_OUT` | Thu nhỏ |
 
 ### Quy ước cử chỉ
 
 - Nhóm `MOUSE`: sử dụng một ngón tay trỏ hướng theo bốn hướng.
 - Nhóm `SCROLL`: sử dụng hai ngón tay hướng theo bốn hướng.
 - `CLICK`: sử dụng tư thế OK.
+- `RIGHT_CLICK`: tư thế riêng cho click chuột phải (bổ sung cùng bộ dữ liệu mới `data/train/RIGHT_CLICK/`).
 - `ZOOM_IN`: sử dụng tư thế nắm bàn tay.
 - `ZOOM_OUT`: sử dụng tư thế mở bàn tay.
 
-**Lưu ý:** `NEUTRAL` không nằm trong 11 class của dataset hiện tại. Khi triển khai hệ thống, cần có cơ chế bỏ qua dự đoán không đủ tin cậy thay vì thực hiện hành động với mọi dự đoán. Confidence threshold cần được kiểm tra và hiệu chỉnh bằng dữ liệu phù hợp.
+**Lưu ý:** `NEUTRAL` không nằm trong 12 class của dataset hiện tại. Khi triển khai hệ thống, cần có cơ chế bỏ qua dự đoán không đủ tin cậy thay vì thực hiện hành động với mọi dự đoán. Confidence threshold cần được kiểm tra và hiệu chỉnh bằng dữ liệu phù hợp.
 
 ## 3. Dataset – Dữ liệu hình ảnh
 
@@ -172,6 +174,33 @@ Số lượng thực tế sẽ được tính riêng cho từng gesture dựa tr
 
 **Lưu ý về tỷ lệ:** Với ví dụ trên, tỷ lệ tổng thể là khoảng 70,8% Train, 12,5% Validation và 16,7% Test. Đây là kết quả có chủ đích vì ưu tiên Test độc lập theo người thay vì trộn dữ liệu của cùng một người vào cả ba tập.
 
+### 3.5. Bộ dữ liệu mới `data/train/`
+
+Bên cạnh `data/raw/` (11 gesture, tổ chức theo thành viên A–D), một bộ dữ liệu mới được thu thập tại:
+
+```text
+data/train/
+├── CLICK/
+├── MOUSE_UP/
+├── MOUSE_DOWN/
+├── MOUSE_LEFT/
+├── MOUSE_RIGHT/
+├── RIGHT_CLICK/        ← gesture mới (12)
+├── SCROLL_UP/
+├── SCROLL_DOWN/
+├── SCROLL_LEFT/
+├── SCROLL_RIGHT/
+├── ZOOM_IN/
+└── ZOOM_OUT/
+```
+
+Đặc điểm:
+
+- **12 class** — đầy đủ 11 gesture cũ cộng thêm `RIGHT_CLICK`.
+- Mỗi class khoảng 400 ảnh (tổng ~4.900 ảnh), tên file có tiền tố thành viên `A__`, `B__`, `C__`.
+- Cấu trúc phẳng theo class (không lồng thư mục thành viên như `data/raw/`).
+- Bộ dữ liệu này đã được dùng để trích xuất landmark và **huấn luyện lại Toan-model** (12 class, xem `Toan-model/README.md`).
+
 ## 4. Chương trình tự động chia dataset
 
 File thực hiện chia dữ liệu:
@@ -203,6 +232,8 @@ python split_dataset.py
 ```
 
 Chương trình sử dụng `random seed = 42` để kết quả chia có thể tái lập khi chạy lại trên cùng dữ liệu đầu vào.
+
+**Lưu ý:** `split_dataset.py` chỉ xử lý `data/raw/` (11 gesture, tổ chức theo thành viên A–D). Bộ dữ liệu mới `data/train/` (12 gesture, xem mục 3.5) không thuộc quy trình chia này — nó được trích xuất landmark trực tiếp bằng `Toan-model/extract_landmarks.py`.
 
 Nếu thư mục đầu ra đã chứa file, chương trình sẽ báo lỗi để tránh ghi đè hoặc nhân đôi dữ liệu. Muốn chia lại, cần kiểm tra và xóa thư mục `data/split/` cũ trước khi chạy.
 
@@ -287,10 +318,10 @@ Các quyết định phát triển nên dựa trên Train và Validation. Test �
 
 Các công việc tiếp theo dự kiến:
 
-1. Kiểm tra chất lượng và số lượng dữ liệu của 11 gesture.
+1. Kiểm tra chất lượng và số lượng dữ liệu của 12 gesture.
 2. Chạy chương trình chia dataset và kiểm tra thống kê.
 3. Tiền xử lý ảnh theo yêu cầu của mô hình.
-4. Xây dựng và huấn luyện mô hình phân loại 11 gesture.
+4. Xây dựng và huấn luyện mô hình phân loại 12 gesture.
 5. Theo dõi kết quả trên Validation.
 6. Đánh giá cuối cùng trên Test.
 7. Phân tích Confusion Matrix, Accuracy, Precision, Recall và F1-score.

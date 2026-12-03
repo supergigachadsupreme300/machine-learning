@@ -4,20 +4,38 @@ A model pipeline that **takes a hand gesture (landmarks extracted from a
 picture) and returns the gesture label (answer)**.
 
 Training data is landmark CSVs (MediaPipe hand landmarks) under `data/raw/`.
-Collect data with the provided UI or `collect_dataset.py`, then train.
+The current model was trained on landmark CSVs extracted from the repo-root
+`data/train/` image dataset (12 classes, including `RIGHT_CLICK`).
+
+## Classes (12)
+
+`CLICK`, `RIGHT_CLICK`, `MOUSE_UP`, `MOUSE_DOWN`, `MOUSE_LEFT`, `MOUSE_RIGHT`,
+`SCROLL_UP`, `SCROLL_DOWN`, `SCROLL_LEFT`, `SCROLL_RIGHT`, `ZOOM_IN`, `ZOOM_OUT`
+
+Current model (random_forest): **98.6% test accuracy**, 5-fold CV 98.9% ± 0.3%.
 
 ## Data layout
 
 ```
 Toan-model/data/
   raw/
-    <gesture_id>/
-      <gesture_id>.csv   # columns: timestamp, gesture, then 63 landmark coords
-  split/                 # optional, created by split_dataset.py (image-based)
-    train/ val/ test/
+    <CLASS>.csv          # one CSV per class: timestamp, gesture, 63 landmark coords
+  raw_old_backup/        # local backup of pre-12-class CSVs (not committed)
 ```
 
 Each CSV row is one captured hand: `timestamp, gesture, wrist_x, wrist_y, ...`.
+
+### Extracting landmarks from images
+
+To (re)build the CSVs from an image dataset:
+
+```bash
+cd Toan-model
+python extract_landmarks.py --source ../data/train --dest data/raw
+```
+
+Requires `machine_learning/ui/models/hand_landmarker.task` (the UI downloads
+it on first run if missing).
 
 ## Quick start
 
@@ -42,6 +60,9 @@ python predict.py path/to/gesture.jpg
 
 # Evaluate
 python evaluate.py
+
+# Live webcam inference (maps RIGHT_CLICK -> right_click action)
+python live_camera.py
 ```
 
 ## Inference from Python
