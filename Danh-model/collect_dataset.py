@@ -11,7 +11,7 @@ import argparse
 import sys
 import threading
 from pathlib import Path
-from typing import Optional
+from typing import Any, Optional
 
 import cv2
 import numpy as np
@@ -47,14 +47,17 @@ KEY_MAP = {
 def _configure_safe_stdio() -> None:
     """Safely configure stdout/stderr to avoid UnicodeEncodeError on Windows cp1252."""
     for stream in (sys.stdout, sys.stderr):
-        if stream is None or not hasattr(stream, "reconfigure"):
+        if stream is None:
+            continue
+        reconfigure: Any = getattr(stream, "reconfigure", None)
+        if not callable(reconfigure):
             continue
         encoding = (getattr(stream, "encoding", None) or "").lower()
         try:
             if not encoding.startswith("utf"):
-                stream.reconfigure(encoding="utf-8", errors="replace")
+                reconfigure(encoding="utf-8", errors="replace")
             else:
-                stream.reconfigure(errors="replace")
+                reconfigure(errors="replace")
         except (AttributeError, ValueError, OSError):
             pass
 

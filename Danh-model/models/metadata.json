@@ -1,5 +1,5 @@
 {
-  "created_at_utc": "2026-11-30T14:38:03.527302+00:00",
+  "created_at_utc": "2026-12-03T03:55:44.040610+00:00",
   "model_type": "Pipeline(StandardScaler -> CalibratedClassifierCV[SVC(kernel='rbf'), method='sigmoid', cv=5, ensemble=False])",
   "feature_dim": 63,
   "num_classes": 12,
@@ -48,7 +48,7 @@
   "subset_mode": false,
   "random_seed": 42,
   "base_train_samples": 7420,
-  "train_samples": 15256,
+  "train_samples": 19348,
   "augmentation_applied": true,
   "augmentation_skip_reasons": {},
   "zoom_in_tilt_augment_angles": [
@@ -60,6 +60,14 @@
     50.0
   ],
   "class_tilt_augment_angles": {
+    "CLICK": [
+      -45.0,
+      -30.0,
+      -15.0,
+      15.0,
+      30.0,
+      45.0
+    ],
     "ZOOM_IN": [
       -50.0,
       -35.0,
@@ -101,14 +109,14 @@
   },
   "cv_folds": 5,
   "calibration_cv_folds": 5,
-  "cv_best_macro_f1": 0.988667,
-  "grid_search_duration_seconds": 1247.92,
-  "final_train_duration_seconds": 5.9007,
-  "val_accuracy": 0.991114,
-  "val_macro_f1": 0.991446,
-  "val_weighted_f1": 0.991115,
-  "model_size_bytes": 807709,
-  "model_size_mb": 0.7703,
-  "n_support_vectors_total": 1171,
+  "cv_best_macro_f1": 0.988552,
+  "grid_search_duration_seconds": 3158.7338,
+  "final_train_duration_seconds": 7.896,
+  "val_accuracy": 0.993165,
+  "val_macro_f1": 0.99336,
+  "val_weighted_f1": 0.993167,
+  "model_size_bytes": 952029,
+  "model_size_mb": 0.9079,
+  "n_support_vectors_total": 1382,
   "sklearn_version": "1.9.1"
 }

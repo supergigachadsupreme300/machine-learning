@@ -9,7 +9,7 @@
     "svm__estimator__class_weight": "balanced",
     "svm__estimator__gamma": 0.01
   },
-  "cv_best_macro_f1": 0.988667,
+  "cv_best_macro_f1": 0.988552,
   "total_candidates": 40,
   "top_10_candidates": [
     {
@@ -17,100 +17,100 @@
       "param_svm__estimator__C": 100.0,
       "param_svm__estimator__class_weight": "balanced",
       "param_svm__estimator__gamma": 0.01,
-      "mean_test_score": 0.9886673538162285,
-      "std_test_score": 0.0028199379185714964,
-      "mean_train_score": 0.9992045092288183,
-      "mean_fit_time": 20.823476219177245
+      "mean_test_score": 0.9885524537198652,
+      "std_test_score": 0.0030240625528432583,
+      "mean_train_score": 0.9992157130145605,
+      "mean_fit_time": 27.182077264785768
     },
     {
       "rank_test_score": 2,
-      "param_svm__estimator__C": 100.0,
+      "param_svm__estimator__C": 10.0,
       "param_svm__estimator__class_weight": null,
-      "param_svm__estimator__gamma": 0.01,
-      "mean_test_score": 0.9881453561642337,
-      "std_test_score": 0.0031169159090715984,
-      "mean_train_score": 0.9994564173840945,
-      "mean_fit_time": 15.858545684814453
+      "param_svm__estimator__gamma": "scale",
+      "mean_test_score": 0.9882745961167243,
+      "std_test_score": 0.001656739361748785,
+      "mean_train_score": 0.9967739908873646,
+      "mean_fit_time": 227.42505340576173
     },
     {
       "rank_test_score": 3,
       "param_svm__estimator__C": 10.0,
       "param_svm__estimator__class_weight": "balanced",
       "param_svm__estimator__gamma": "auto",
-      "mean_test_score": 0.9880962456459177,
-      "std_test_score": 0.002154796956004952,
-      "mean_train_score": 0.9976005385864634,
-      "mean_fit_time": 28.766716766357423
+      "mean_test_score": 0.9880798327976832,
+      "std_test_score": 0.0026542635631109568,
+      "mean_train_score": 0.9978625526904024,
+      "mean_fit_time": 41.111792945861815
     },
     {
       "rank_test_score": 4,
       "param_svm__estimator__C": 10.0,
       "param_svm__estimator__class_weight": "balanced",
       "param_svm__estimator__gamma": "scale",
-      "mean_test_score": 0.9879505808678022,
-      "std_test_score": 0.0024177766047783636,
-      "mean_train_score": 0.9977627842373502,
-      "mean_fit_time": 31.747954750061034
+      "mean_test_score": 0.9880612272026463,
+      "std_test_score": 0.0023095232218849665,
+      "mean_train_score": 0.9979664299821748,
+      "mean_fit_time": 36.192067575454715
     },
     {
       "rank_test_score": 5,
       "param_svm__estimator__C": 10.0,
       "param_svm__estimator__class_weight": null,
-      "param_svm__estimator__gamma": "scale",
-      "mean_test_score": 0.9878752366161875,
-      "std_test_score": 0.0014901094408576177,
-      "mean_train_score": 0.9967126879246905,
-      "mean_fit_time": 31.856024074554444
+      "param_svm__estimator__gamma": "auto",
+      "mean_test_score": 0.9880068274369552,
+      "std_test_score": 0.0017097322278361523,
+      "mean_train_score": 0.9967065297558554,
+      "mean_fit_time": 99.69465236663818
     },
     {
       "rank_test_score": 6,
-      "param_svm__estimator__C": 10.0,
+      "param_svm__estimator__C": 100.0,
       "param_svm__estimator__class_weight": null,
-      "param_svm__estimator__gamma": "auto",
-      "mean_test_score": 0.9877414148871422,
-      "std_test_score": 0.0014924267446809766,
-      "mean_train_score": 0.9966042479687763,
-      "mean_fit_time": 28.762143230438234
+      "param_svm__estimator__gamma": 0.01,
+      "mean_test_score": 0.9879159026887244,
+      "std_test_score": 0.0033145735632538645,
+      "mean_train_score": 0.999660859249157,
+      "mean_fit_time": 26.705354404449462
     },
     {
       "rank_test_score": 7,
-      "param_svm__estimator__C": 100.0,
-      "param_svm__estimator__class_weight": null,
-      "param_svm__estimator__gamma": "auto",
-      "mean_test_score": 0.98763572092571,
-      "std_test_score": 0.0029673522239192637,
-      "mean_train_score": 0.9997432190509166,
-      "mean_fit_time": 21.701666259765624
+      "param_svm__estimator__C": 10.0,
+      "param_svm__estimator__class_weight": "balanced",
+      "param_svm__estimator__gamma": 0.01,
+      "mean_test_score": 0.9878518208809821,
+      "std_test_score": 0.0027600860863509153,
+      "mean_train_score": 0.9961443007119595,
+      "mean_fit_time": 45.97082772254944
     },
     {
       "rank_test_score": 8,
       "param_svm__estimator__C": 100.0,
       "param_svm__estimator__class_weight": "balanced",
-      "param_svm__estimator__gamma": "auto",
-      "mean_test_score": 0.9876324505476243,
-      "std_test_score": 0.002870531478403164,
-      "mean_train_score": 0.9996910841932436,
-      "mean_fit_time": 18.90585775375366
+      "param_svm__estimator__gamma": 0.001,
+      "mean_test_score": 0.9876743643162526,
+      "std_test_score": 0.003209605235590203,
+      "mean_train_score": 0.9924248734001824,
+      "mean_fit_time": 29.23193778991699
     },
     {
       "rank_test_score": 9,
       "param_svm__estimator__C": 10.0,
-      "param_svm__estimator__class_weight": "balanced",
+      "param_svm__estimator__class_weight": null,
       "param_svm__estimator__gamma": 0.01,
-      "mean_test_score": 0.9874988791908617,
-      "std_test_score": 0.002438958286753721,
-      "mean_train_score": 0.9954634499792355,
-      "mean_fit_time": 25.79781723022461
+      "mean_test_score": 0.9873553498154655,
+      "std_test_score": 0.0017129950430679647,
+      "mean_train_score": 0.995408771998914,
+      "mean_fit_time": 32.596199941635135
     },
     {
       "rank_test_score": 10,
       "param_svm__estimator__C": 100.0,
       "param_svm__estimator__class_weight": "balanced",
-      "param_svm__estimator__gamma": "scale",
-      "mean_test_score": 0.9874958785045675,
-      "std_test_score": 0.0028683110035918405,
-      "mean_train_score": 0.999709434458147,
-      "mean_fit_time": 17.832579612731934
+      "param_svm__estimator__gamma": "auto",
+      "mean_test_score": 0.9872597494222168,
+      "std_test_score": 0.002693256633832595,
+      "mean_train_score": 0.9997241697943755,
+      "mean_fit_time": 31.292130756378175
     }
   ]
 }

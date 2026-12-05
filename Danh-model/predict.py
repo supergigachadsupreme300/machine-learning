@@ -18,7 +18,7 @@ import time
 import warnings
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, List, Optional
+from typing import TYPE_CHECKING, Any, List, Optional
 
 import cv2
 import joblib
@@ -48,6 +48,13 @@ from config import (
 )
 from dataset import CorruptImageError, read_image_bgr
 from normalization import normalize_landmarks
+
+if TYPE_CHECKING:
+    from mediapipe.tasks.python.vision.core.vision_task_running_mode import (
+        VisionTaskRunningMode as RunningModeType,
+    )
+else:
+    RunningModeType = Any
 
 
 @dataclass
@@ -410,7 +417,7 @@ class GesturePredictor:
         classes_path: Path = CLASSES_FILE,
         task_path: Path = HAND_LANDMARKER_TASK,
         confidence_threshold: float = DEFAULT_CONFIDENCE_THRESHOLD,
-        running_mode: vision.RunningMode = vision.RunningMode.IMAGE,
+        running_mode: RunningModeType = vision.RunningMode.IMAGE,
         metadata_path: Optional[Path] = None,
         require_metadata: bool = True,
         allow_version_mismatch: bool = False,
@@ -630,18 +637,21 @@ class GesturePredictor:
 def _configure_safe_stdio() -> None:
     """Safely configure stdio streams to avoid UnicodeEncodeError on Windows consoles."""
     for stream in (sys.stdout, sys.stderr):
-        if stream is None or not hasattr(stream, "reconfigure"):
+        if stream is None:
+            continue
+        reconfigure: Any = getattr(stream, "reconfigure", None)
+        if not callable(reconfigure):
             continue
         encoding = (getattr(stream, "encoding", None) or "").lower()
         is_tty = bool(hasattr(stream, "isatty") and stream.isatty())
         try:
             if stream is sys.stderr:
                 if not encoding.startswith("utf"):
-                    stream.reconfigure(encoding="utf-8", errors="replace")
+                    reconfigure(encoding="utf-8", errors="replace")
                 else:
-                    stream.reconfigure(errors="replace")
+                    reconfigure(errors="replace")
             elif is_tty and not encoding.startswith("utf"):
-                stream.reconfigure(encoding="utf-8", errors="replace")
+                reconfigure(encoding="utf-8", errors="replace")
         except (AttributeError, ValueError, OSError):
             # Some wrapped/mocked streams do not support reconfigure().
             pass

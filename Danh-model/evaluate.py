@@ -7,7 +7,7 @@ import json
 import sys
 import time
 from pathlib import Path
-from typing import Optional
+from typing import Optional, cast, cast
 
 import joblib
 import matplotlib
@@ -245,13 +245,16 @@ def evaluate_split(
         output_dict=True,
         zero_division=0,
     )
-    cls_report_str = classification_report(
-        y_true,
-        y_pred,
-        labels=all_label_ids,
-        target_names=classes,
-        digits=4,
-        zero_division=0,
+    cls_report_str = cast(
+        str,
+        classification_report(
+            y_true,
+            y_pred,
+            labels=all_label_ids,
+            target_names=classes,
+            digits=4,
+            zero_division=0,
+        ),
     )
     cm = confusion_matrix(y_true, y_pred, labels=all_label_ids)
 

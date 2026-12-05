@@ -31,6 +31,7 @@ from config import (
     CALIBRATION_CV_FOLDS,
     CLASSES,
     CLASSES_FILE,
+    CLICK_TILT_AUGMENT_ANGLES,
     CV_FOLDS,
     CV_RESULTS_FILE,
     EXTRACTION_MANIFEST_FILE,
@@ -589,6 +590,7 @@ def train_and_tune(
         }
     elif train_features_path is None:
         effective_class_angles = {
+            "CLICK": list(CLICK_TILT_AUGMENT_ANGLES),
             "ZOOM_IN": list(ZOOM_IN_TILT_AUGMENT_ANGLES),
             "ZOOM_OUT": list(ZOOM_OUT_TILT_AUGMENT_ANGLES),
         }
