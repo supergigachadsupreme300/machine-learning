@@ -79,9 +79,10 @@ DEFAULT_CURSOR_SPEED_PX_PER_S = 450.0
 DEFAULT_MAX_DT_S = 0.1
 DEFAULT_INVERT_HORIZONTAL = False
 
-# Phase 17-18: Controlled wrist-tilt robustness for ZOOM_IN / ZOOM_OUT & RBF OOD kernel similarity guard
+# Phase 17-18 & symmetric CLICK tilt: Controlled wrist-tilt robustness & RBF OOD kernel similarity guard
 ZOOM_IN_TILT_AUGMENT_ANGLES: tuple[float, ...] = (-50.0, -35.0, -20.0, 20.0, 35.0, 50.0)
 ZOOM_OUT_TILT_AUGMENT_ANGLES: tuple[float, ...] = (-45.0, -30.0, -15.0, 15.0, 30.0, 45.0)
+CLICK_TILT_AUGMENT_ANGLES: tuple[float, ...] = (-45.0, -30.0, -15.0, 15.0, 30.0, 45.0)
 DEFAULT_OOD_MIN_KERNEL_SIMILARITY = 0.30
 
 # Feature extraction quality guardrails
